@@ -3,7 +3,7 @@
 Welcome to the **GnollHack Marketing Website** repository. When working on this codebase, adhere to the following project-specific rules and conventions:
 
 ## 1. Architecture & Tech Stack
-- **Framework**: ASP.NET Core 10.0 Razor Pages (`net10.0`).
+- **Framework**: ASP.NET Core 11.0 Razor Pages (`net11.0`).
 - **Client Stack**: Plain JavaScript (ES6+) with **jQuery 3.7.1** and Bootstrap 5.3.3. Do not introduce TypeScript or large frontend frameworks unless explicitly requested.
 - **Styling**: SCSS located in `wwwroot/css/` compiled via `compilerconfig.json`. Fonts are self-hosted: files live in `wwwroot/fonts/` (with their OFL licenses) and are declared in `wwwroot/css/fonts.scss`. Never load fonts from a third-party host or add `preconnect` hints for one, because that sends the visitor's IP address to the host before any consent choice. `_Layout.cshtml` preloads the Cinzel file so the hero wordmark does not shift when the font swaps in; the preload URL must stay identical to the one in `fonts.scss`.
 
@@ -24,7 +24,7 @@ Welcome to the **GnollHack Marketing Website** repository. When working on this 
 - **AI Agent Workflow**: Agents must manually compile SCSS using Dart Sass via CLI to match Web Compiler output:
   - `npx sass GnollHackMarketingWebsite/wwwroot/css/<file>.scss GnollHackMarketingWebsite/wwwroot/css/<file>.css --no-source-map`
   - `npx sass GnollHackMarketingWebsite/wwwroot/css/<file>.scss GnollHackMarketingWebsite/wwwroot/css/<file>.min.css --style=compressed --no-source-map`
-- **Publish Profile**: `FolderProfile.pubxml` (targets `net10.0`, `win-x64`, `SelfContained=false`).
+- **Publish Profile**: `FolderProfile.pubxml` (targets `net11.0`, `win-x64`, `SelfContained=false`).
 - **FTP Rules**: The `.csproj` excludes `.scss`, `.map`, and `compilerconfig.*` from publish outputs. NEVER upload these files to the FTP server.
 
 ## 5. Image Assets, Badges & Responsive Aspect-Ratio Preservation
@@ -90,7 +90,8 @@ Sizes assume the default 16 px browser setting and rise smoothly from 1500 px to
 - **Browser Tests**: `ResponsiveLayoutTests.cs`, `HeroTests.cs`, `CarouselTests.cs`, `ContentSectionTests.cs`, `CookieConsentTests.cs`, and `ExternalRequestTests.cs` run in Playwright. Each class shares one server and one Chromium, through `TestServerFixture`, and each test opens its own browser context.
 - **Header Tests**: `ResponseHeaderTests.cs` checks the cache and security headers over HTTP.
 - **Test Environment**: Browser and header tests run against the real `Program.cs` through `WebApplicationFactory<Program>`, as `Development`. An unpublished `Production` run serves fingerprinted CSS and JS with empty bodies, probably because their compressed variants exist only in build or publish output. The HSTS and exception-handler branch of `Program.cs` is therefore untested.
-- **Playwright Updates**: After updating `Microsoft.Playwright`, build and then install its browser, or every browser test fails at launch: `powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net10.0\playwright.ps1 install chromium`.
+- **Playwright Updates**: After updating `Microsoft.Playwright`, build and then install its browser, or every browser test fails at launch: `powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net11.0\playwright.ps1 install chromium`.
+- **Test Runner**: xUnit v3 on Microsoft.Testing.Platform. The `test.runner` setting in `global.json` opts `dotnet test` into that platform; without it, the .NET SDK refuses to run the tests.
 - **Run Tests**: `dotnet test GnollHackMarketingWebsite.slnx`.
 
 ## 8. Cookie Consent

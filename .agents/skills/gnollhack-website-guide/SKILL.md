@@ -14,7 +14,7 @@ This skill provides essential guidelines, architectural context, Azure Front Doo
 
 ## 1. Project Overview & Architecture
 
-- **Platform**: ASP.NET Core 10.0 (Razor Pages) targeting `net10.0`.
+- **Platform**: ASP.NET Core 11.0 (Razor Pages) targeting `net11.0`.
 - **Primary Pages**:
   - `Pages/Index.cshtml`: Main landing page with a live-text hero (separate art, crest, wordmark, slogan, buttons, and platform line), download badges, roguelike description, video/screenshot carousel, features breakdown, and community links.
   - `Pages/Index.cshtml.cs`: Supplies media items (`MediaItems`) to `_Carousel.cshtml`.
@@ -84,7 +84,7 @@ The project enforces a strict SCSS compilation strategy across three distinct wo
      ```powershell
      dotnet publish GnollHackMarketingWebsite\GnollHackMarketingWebsite.csproj /p:PublishProfile=FolderProfile
      ```
-   - Target: Framework-dependent `win-x64` (`<TargetFramework>net10.0</TargetFramework>`, `<RuntimeIdentifier>win-x64</RuntimeIdentifier>`, `<SelfContained>false</SelfContained>`).
+   - Target: Framework-dependent `win-x64` (`<TargetFramework>net11.0</TargetFramework>`, `<RuntimeIdentifier>win-x64</RuntimeIdentifier>`, `<SelfContained>false</SelfContained>`).
    - The `.csproj` explicitly excludes all `.scss`, `.map`, `compilerconfig.json`, and `.defaults` files from publish output (`CopyToPublishDirectory="Never"`).
    - NEVER include `.map` source maps, `.scss` source files, `compilerconfig.json`, `compilerconfig.*`, or temporary scripts in publish outputs.
 
@@ -169,14 +169,14 @@ The solution includes a dedicated automated test suite in `GnollHackMarketingWeb
 
 Browser and header tests run against the real `Program.cs` through `WebApplicationFactory<Program>`, as `Development`. An unpublished `Production` run serves fingerprinted CSS and JS with empty bodies, probably because their compressed variants exist only in build or publish output. The HSTS and exception-handler branch of `Program.cs` is therefore untested.
 
-**Running Tests**:
+**Running Tests**: the tests use xUnit v3 on Microsoft.Testing.Platform, which `dotnet test` runs only because `global.json` sets `test.runner`:
 ```powershell
 dotnet test GnollHackMarketingWebsite.slnx
 ```
 
 **After Updating `Microsoft.Playwright`**: build and then install its browser, or every browser test fails at launch:
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net10.0\playwright.ps1 install chromium
+powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net11.0\playwright.ps1 install chromium
 ```
 
 ---

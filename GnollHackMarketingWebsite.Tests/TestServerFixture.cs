@@ -16,7 +16,7 @@ public class TestServerFixture : IAsyncLifetime
     public IBrowser Browser { get; private set; } = null!;
     public string ServerAddress { get; private set; } = string.Empty;
 
-    public async Task InitializeAsync()
+    public async ValueTask InitializeAsync()
     {
         _factory = new SiteFactory();
         _factory.UseKestrel();
@@ -29,7 +29,7 @@ public class TestServerFixture : IAsyncLifetime
         Browser = await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
     }
 
-    public async Task DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         if (Browser != null)
         {

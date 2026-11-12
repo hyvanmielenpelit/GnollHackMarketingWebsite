@@ -1,6 +1,6 @@
 # GnollHack Marketing Website
 
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 [![Website](https://img.shields.io/badge/Website-gnollhack.com-8a6d3b)](https://gnollhack.com)
 
@@ -37,18 +37,18 @@ This repository contains only the website. The game itself is in the [GnollHack 
 
 | Area | Technology |
 | :--- | :--- |
-| Server | ASP.NET Core 10.0 Razor Pages |
+| Server | ASP.NET Core 11.0 Razor Pages |
 | Client | JavaScript (ES6+), jQuery 3.7.1, Bootstrap 5.3.3 |
 | Styling | SCSS compiled to committed CSS |
 | Fonts | Self-hosted Cinzel and Lato |
-| Testing | xUnit, Playwright for .NET, `WebApplicationFactory` |
+| Testing | xUnit v3 on Microsoft.Testing.Platform, Playwright for .NET, `WebApplicationFactory` |
 | Hosting | Windows (`win-x64`, framework-dependent) behind Azure Front Door |
 
 ## Getting Started
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), at the version or later feature band set in [`global.json`](global.json)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), at the version or later feature band set in [`global.json`](global.json)
 - [Node.js](https://nodejs.org/), only for compiling SCSS from the command line
 
 ### Run Locally
@@ -96,7 +96,7 @@ GnollHackMarketingWebsite/
 ├── GnollHackMarketingWebsite.Tests/      CSS, browser, and HTTP header tests
 ├── AGENTS.md                             Project conventions
 ├── GnollHackMarketingWebsite.slnx        Solution
-└── global.json                           .NET SDK version
+└── global.json                           .NET SDK version and test runner
 ```
 
 ## Configuration
@@ -136,7 +136,7 @@ Build once and install the Playwright browser. Repeat this after every `Microsof
 
 ```powershell
 dotnet build GnollHackMarketingWebsite.slnx
-powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net10.0\playwright.ps1 install chromium
+powershell -NoProfile -ExecutionPolicy Bypass -File GnollHackMarketingWebsite.Tests\bin\Debug\net11.0\playwright.ps1 install chromium
 ```
 
 Then run the whole suite:
@@ -156,7 +156,7 @@ Browser and header tests run against the real `Program.cs` in the `Development` 
 ## Publishing
 
 ```powershell
-dotnet publish GnollHackMarketingWebsite\GnollHackMarketingWebsite.csproj -c Release -r win-x64 --self-contained false -o GnollHackMarketingWebsite\bin\Release\net10.0\publish\win-x64
+dotnet publish GnollHackMarketingWebsite\GnollHackMarketingWebsite.csproj -c Release -r win-x64 --self-contained false -o GnollHackMarketingWebsite\bin\Release\net11.0\publish\win-x64
 ```
 
 The project file keeps SCSS sources, source maps, and `compilerconfig.*` out of the publish output. Upload only that output to the server.
