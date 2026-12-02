@@ -65,10 +65,34 @@ public class ExternalRequestTests : IClassFixture<TestServerFixture>
         Assert.Contains("Cinzel", loadedFonts);
         Assert.Contains("Lato", loadedFonts);
 
-        foreach (var fontFile in new[] { "cinzel-latin-wght-normal.woff2", "lato-latin-400-normal.woff2", "lato-latin-400-italic.woff2", "lato-latin-700-normal.woff2" })
+        foreach (var fontFile in new[] { "cinzel-latin-wght-normal.woff2", "lato2-latin-400-normal.woff2", "lato2-latin-400-italic.woff2", "lato2-latin-800-normal.woff2", "lato2-latin-800-italic.woff2" })
         {
             var response = await page.APIRequest.GetAsync($"{_server.ServerAddress.TrimEnd('/')}/fonts/{fontFile}");
             Assert.True(response.Ok, $"{fontFile} returned {response.Status}");
+        }
+
+        // Lato 1.x files are gone
+        foreach (var fontFile in new[] { "lato-latin-400-normal.woff2", "lato-latin-400-italic.woff2", "lato-latin-700-normal.woff2" })
+        {
+            var response = await page.APIRequest.GetAsync($"{_server.ServerAddress.TrimEnd('/')}/fonts/{fontFile}");
+            Assert.True(response.Status == 404, $"{fontFile} returned {response.Status}");
+        }
+    }
+
+    [Fact]
+    public async Task BoldLatoText_RendersAtHeavyWeight()
+    {
+        await using var context = await _server.Browser.NewContextAsync(new BrowserNewContextOptions
+        {
+            ViewportSize = new ViewportSize { Width = 1920, Height = 1080 }
+        });
+        var page = await context.NewPageAsync();
+        await page.GotoAsync(_server.ServerAddress, new PageGotoOptions { WaitUntil = WaitUntilState.Load });
+
+        foreach (var selector in new[] { ".hero-cta", ".nav-cta", ".feature-list li strong", ".praise-cite strong" })
+        {
+            var weight = await page.Locator(selector).First.EvaluateAsync<string>("element => getComputedStyle(element).fontWeight");
+            Assert.True(weight == "800", $"{selector} has font-weight {weight}");
         }
     }
 }

@@ -44,6 +44,27 @@ public class CssSpecificationTests
     }
 
     [Fact]
+    public void LatoFaces_AreLato2AndBoldIsHeavy()
+    {
+        var cssDir = GetWwwRootPath();
+        var fontsCss = ReadCss(cssDir, "fonts.css");
+        var site2Css = ReadCss(cssDir, "site2.css");
+
+        // Lato 2.0 Regular and Heavy, upright and italic, with a Latin unicode-range
+        Assert.Contains("lato2-latin-400-normal.woff2", fontsCss);
+        Assert.Contains("lato2-latin-400-italic.woff2", fontsCss);
+        Assert.Contains("lato2-latin-800-normal.woff2", fontsCss);
+        Assert.Contains("lato2-latin-800-italic.woff2", fontsCss);
+        Assert.Contains("unicode-range", fontsCss);
+        Assert.DoesNotContain("lato-latin-", fontsCss);
+        Assert.DoesNotContain("font-weight: 700", fontsCss);
+
+        // Bold Lato text renders in Heavy
+        Assert.Matches(@"\.lato-bold[ ,][^{]*\{[^}]*font-weight: 800;", site2Css);
+        Assert.Matches(@"(?m)^b,\s*strong \{\s*font-weight: 800;", site2Css);
+    }
+
+    [Fact]
     public void Typography_HasNoPixelFontSizes()
     {
         var cssDir = GetWwwRootPath();

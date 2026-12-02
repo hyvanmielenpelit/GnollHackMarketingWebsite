@@ -40,7 +40,7 @@ This repository contains only the website. The game itself is in the [GnollHack 
 | Server | ASP.NET Core 11.0 Razor Pages |
 | Client | JavaScript (ES6+), jQuery 3.7.1, Bootstrap 5.3.3 |
 | Styling | SCSS compiled to committed CSS |
-| Fonts | Self-hosted Cinzel and Lato |
+| Fonts | Self-hosted Cinzel and Lato 2.0 |
 | Testing | xUnit v3 on Microsoft.Testing.Platform, Playwright for .NET, `WebApplicationFactory` |
 | Hosting | Windows (`win-x64`, framework-dependent) behind Azure Front Door |
 

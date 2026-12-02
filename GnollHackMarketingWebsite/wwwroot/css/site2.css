@@ -130,7 +130,7 @@
 
 .lato-bold, .features-text .resource-link, .hero-cta, .nav-cta, .site-nav-link {
   font-family: var(--gh-font-sans);
-  font-weight: 700;
+  font-weight: 800;
   font-style: normal;
 }
 
@@ -160,7 +160,7 @@
 
 .lato-bold-italic {
   font-family: var(--gh-font-sans);
-  font-weight: 700;
+  font-weight: 800;
   font-style: italic;
 }
 
@@ -180,6 +180,11 @@ body {
   font-size: var(--gh-font-body);
 }
 
+b,
+strong {
+  font-weight: 800;
+}
+
 .skip-link {
   position: fixed;
   top: 10px;
@@ -191,7 +196,7 @@ body {
   background-color: #dfb046;
   color: var(--gh-cta-ink);
   border: 2px solid var(--gh-cta-border);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--gh-font-small);
   line-height: 1.2;
   text-decoration: none;
@@ -729,7 +734,7 @@ h3 {
 
 .inline-accent {
   color: var(--gh-gold);
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 .inline-accent:visited, .inline-accent:active {
@@ -1379,7 +1384,7 @@ h3 {
 }
 .consent .text-container a {
   color: var(--gh-gold);
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 .consent .text-container a:visited, .consent .text-container a:active {
@@ -1414,7 +1419,7 @@ h3 {
   background-image: var(--gh-cta-bg);
   color: var(--gh-cta-ink);
   font-family: var(--gh-font-sans);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--gh-font-caption);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
