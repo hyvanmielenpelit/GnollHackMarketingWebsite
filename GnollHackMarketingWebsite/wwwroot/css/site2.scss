@@ -1053,7 +1053,7 @@ h3 {
     gap: clamp(14px, 1.6vw, 20px);
 
     @media (max-width: #{$breakpoint-md - 0.02px}) {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     @media (min-width: $breakpoint-md) {
@@ -1100,6 +1100,10 @@ h3 {
     text-decoration: none;
     border-radius: 12px;
 
+    @media (max-width: #{$breakpoint-md - 0.02px}) {
+        width: min(100%, 232px);
+    }
+
     &:focus-visible {
         outline: 2px solid var(--gh-gold);
         outline-offset: 4px;
@@ -1133,7 +1137,7 @@ h3 {
 
     // Mobile (< 768px): Uniform width, natural aspect-ratio height
     @media (max-width: #{$breakpoint-md - 0.02px}) {
-        width: min(view-width(74), 252px);
+        width: 100%;
         height: auto;
         max-height: none;
     }

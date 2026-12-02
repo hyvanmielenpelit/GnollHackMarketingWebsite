@@ -989,7 +989,7 @@ h3 {
 }
 @media (max-width: 767.98px) {
   .features-text ul.download-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (min-width: 768px) {
@@ -1039,6 +1039,11 @@ h3 {
   text-decoration: none;
   border-radius: 12px;
 }
+@media (max-width: 767.98px) {
+  .download-badge-link {
+    width: min(100%, 232px);
+  }
+}
 .download-badge-link:focus-visible {
   outline: 2px solid var(--gh-gold);
   outline-offset: 4px;
@@ -1072,7 +1077,7 @@ h3 {
 }
 @media (max-width: 767.98px) {
   .shiny-borders {
-    width: min(min(2560px, 100vw) * 74 / 100, 252px);
+    width: 100%;
     height: auto;
     max-height: none;
   }

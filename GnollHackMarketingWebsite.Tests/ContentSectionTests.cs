@@ -169,6 +169,90 @@ public class ContentSectionTests : IClassFixture<TestServerFixture>
         }
     }
 
+    [Theory]
+    [InlineData(320, 568)]
+    [InlineData(360, 800)]
+    [InlineData(375, 667)]
+    [InlineData(390, 844)]
+    [InlineData(430, 932)]
+    [InlineData(767, 1024)]
+    [InlineData(768, 1024)]
+    [InlineData(1200, 800)]
+    public async Task DownloadCards_StayInsidePanel(int width, int height)
+    {
+        const double tolerance = 0.5;
+        const double mobileBadgeCap = 232;
+
+        var (context, page) = await _server.OpenPageAsync(width, height);
+        await using var contextScope = context;
+
+        var layout = await page.EvaluateAsync<DownloadContainmentResult>(@"() => {
+            const contentBox = el => {
+                const rect = el.getBoundingClientRect();
+                const style = getComputedStyle(el);
+                const left = rect.left + (parseFloat(style.borderLeftWidth) || 0) + (parseFloat(style.paddingLeft) || 0);
+                const right = rect.right - (parseFloat(style.borderRightWidth) || 0) - (parseFloat(style.paddingRight) || 0);
+                return { left, right };
+            };
+
+            const panel = document.querySelector('.download-panel');
+            const panelBox = contentBox(panel);
+            const items = Array.from(panel.querySelectorAll('.download-item'));
+
+            const cards = items.map(item => {
+                const rect = item.getBoundingClientRect();
+                return {
+                    leftOverflow: panelBox.left - rect.left,
+                    rightOverflow: rect.right - panelBox.right
+                };
+            });
+
+            const badges = items.map(item => {
+                const img = item.querySelector('img.shiny-borders');
+                const link = item.querySelector('.download-badge-link');
+                const itemBox = contentBox(item);
+                const imgRect = img.getBoundingClientRect();
+                return {
+                    leftOverflow: itemBox.left - imgRect.left,
+                    rightOverflow: imgRect.right - itemBox.right,
+                    width: imgRect.width,
+                    linkWidthDifference: link.getBoundingClientRect().width - imgRect.width
+                };
+            });
+
+            return { cards, badges };
+        }");
+
+        Assert.Equal(4, layout.Cards.Length);
+        Assert.Equal(4, layout.Badges.Length);
+
+        for (int i = 0; i < layout.Cards.Length; i++)
+        {
+            var card = layout.Cards[i];
+            Assert.True(card.LeftOverflow <= tolerance,
+                $"Download card {i} overflows the panel's content box on the left by {card.LeftOverflow:F1}px at {width}x{height}");
+            Assert.True(card.RightOverflow <= tolerance,
+                $"Download card {i} overflows the panel's content box on the right by {card.RightOverflow:F1}px at {width}x{height}");
+        }
+
+        for (int i = 0; i < layout.Badges.Length; i++)
+        {
+            var badge = layout.Badges[i];
+            Assert.True(badge.LeftOverflow <= tolerance,
+                $"Download badge {i} overflows its card's content box on the left by {badge.LeftOverflow:F1}px at {width}x{height}");
+            Assert.True(badge.RightOverflow <= tolerance,
+                $"Download badge {i} overflows its card's content box on the right by {badge.RightOverflow:F1}px at {width}x{height}");
+
+            if (width < 768)
+            {
+                Assert.True(badge.Width <= mobileBadgeCap + tolerance,
+                    $"Download badge {i} is {badge.Width:F1}px wide at {width}x{height}; expected <= {mobileBadgeCap}px");
+                Assert.True(Math.Abs(badge.LinkWidthDifference) <= tolerance,
+                    $"Download badge link {i} is {badge.LinkWidthDifference:F1}px wider than its badge at {width}x{height}");
+            }
+        }
+    }
+
     [Fact]
     public async Task FeatureCards_HaveAlignedListsAndDarkFantasyStickyHeader()
     {
@@ -245,6 +329,24 @@ public class ContentSectionTests : IClassFixture<TestServerFixture>
         public double OuterHeight { get; set; }
         public double RenderedRatio { get; set; }
         public double IntrinsicRatio { get; set; }
+    }
+
+    private class DownloadContainmentResult
+    {
+        public HorizontalOverflow[] Cards { get; set; } = [];
+        public BadgeContainment[] Badges { get; set; } = [];
+    }
+
+    private class HorizontalOverflow
+    {
+        public double LeftOverflow { get; set; }
+        public double RightOverflow { get; set; }
+    }
+
+    private class BadgeContainment : HorizontalOverflow
+    {
+        public double Width { get; set; }
+        public double LinkWidthDifference { get; set; }
     }
 
     private class HeaderAndAlignmentResult
