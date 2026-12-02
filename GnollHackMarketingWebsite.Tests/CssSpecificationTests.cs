@@ -256,6 +256,7 @@ public class CssSpecificationTests
         Assert.Contains(".skip-link", site2Css);
         Assert.Contains(".site-header", site2Css);
         Assert.Contains(".nav-cta", site2Css);
+        Assert.Contains(".nav-cta-extra", site2Css);
         Assert.Contains(".download-panel", site2Css);
         Assert.Contains(".download-grid", site2Css);
         Assert.Contains("subgrid", site2Css);

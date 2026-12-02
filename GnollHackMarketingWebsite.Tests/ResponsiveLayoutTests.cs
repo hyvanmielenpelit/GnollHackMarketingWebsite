@@ -60,6 +60,32 @@ public class ResponsiveLayoutTests : IClassFixture<TestServerFixture>
         Assert.True(scrollWidth <= width, $"Page is {scrollWidth}px wide at 200% font size in a {width}px viewport");
     }
 
+    [Theory]
+    [InlineData(320, 568, "Download")]
+    [InlineData(360, 800, "Download")]
+    [InlineData(393, 852, "Download")]
+    [InlineData(430, 932, "Download")]
+    [InlineData(575, 900, "Download")]
+    [InlineData(576, 900, "Download for Free")]
+    [InlineData(768, 1024, "Download for Free")]
+    [InlineData(991, 800, "Download for Free")]
+    [InlineData(1280, 800, "Download for Free")]
+    public async Task Header_ButtonLabelFitsBesideBrand(int width, int height, string expectedLabel)
+    {
+        var (context, page) = await _server.OpenPageAsync(width, height);
+        await using var contextScope = context;
+
+        await page.EvaluateAsync("() => document.fonts.ready");
+
+        var label = await page.EvaluateAsync<string>("() => document.querySelector('.nav-cta').innerText.trim()");
+        var actionsTop = await page.EvaluateAsync<double>("() => document.querySelector('.site-nav-actions').getBoundingClientRect().top");
+        var brandBottom = await page.EvaluateAsync<double>("() => document.querySelector('.site-brand').getBoundingClientRect().bottom");
+
+        Assert.Equal(expectedLabel, label);
+        Assert.True(actionsTop < brandBottom,
+            $"Header wraps at {width}px: actions top {actionsTop}px is not above brand bottom {brandBottom}px");
+    }
+
     [Fact]
     public async Task Typography_ComputedStyles_ScaleProportionallyOnMobileAndDesktop()
     {

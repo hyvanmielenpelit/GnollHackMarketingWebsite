@@ -391,6 +391,11 @@ body {
     font-size: 0.875rem;
   }
 }
+@media (max-width: 575.98px) {
+  .nav-cta .nav-cta-extra {
+    display: none;
+  }
+}
 .nav-cta:visited {
   color: var(--gh-cta-ink);
 }
@@ -659,7 +664,7 @@ h3 {
 
 .hero-platforms {
   margin: 1rem 0 0;
-  font-size: 1rem;
+  font-size: var(--gh-font-small);
   line-height: 1.45;
   color: var(--gh-prose);
   max-inline-size: 40ch;
@@ -972,7 +977,7 @@ h3 {
   color: var(--gh-prose);
   max-inline-size: 52ch;
   margin: 0 auto clamp(18px, 2vw, 24px);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .features-text ul.download-grid {
